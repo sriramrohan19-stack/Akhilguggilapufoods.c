@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guggilapu Akhil Foods</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --orange:#ff702e;
+    --yellow:#ffc83d;
+    --dark:#261b16;
+    --cream:#fff8ec;
+}
+
+body{
+    background:var(--cream);
+    color:var(--dark);
+}
+
+header{
+    background:#281a14;
+    padding:17px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 15px #0003;
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:900;
+}
+
+.logo span{
+    color:var(--yellow);
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--yellow);
+}
+
+.menu-btn{
+    display:none;
+    color:white;
+    font-size:27px;
+    background:none;
+    border:none;
+}
+
+.hero{
+    min-height:600px;
+    background:
+    linear-gradient(90deg,#21120bdc,#21120b55),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=85');
+    background-position:center;
+    background-size:cover;
+    display:flex;
+    align-items:center;
+    padding:70px 9%;
+    color:white;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.tag{
+    display:inline-block;
+    background:var(--yellow);
+    color:#392014;
+    padding:9px 18px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:58px;
+    line-height:1.12;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--yellow);
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 27px;
+    background:var(--orange);
+    color:white;
+    text-decoration:none;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#e94e14;
+    transform:translateY(-3px);
+}
+
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:38px;
+    color:#b84a1c;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#76675c;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:45px;
+    background:white;
+}
+
+.about img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+.about-text h2{
+    color:#bd4d1e;
+    font-size:36px;
+    margin-bottom:18px;
+}
+
+.about-text p{
+    line-height:1.9;
+    color:#68594f;
+    margin-bottom:20px;
+}
+
+.menu-section{
+    background:#fff2df;
+}
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.food-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 25px #49250c15;
+    transition:.35s;
+}
+
+.food-card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 15px 30px #49250c25;
+}
+
+.food-card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.food-info{
+    padding:22px;
+}
+
+.food-info h3{
+    color:#a94016;
+    margin-bottom:10px;
+    font-size:21px;
+}
+
+.food-info p{
+    color:#76675c;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.food-label{
+    display:inline-block;
+    margin-top:15px;
+    color:#d85b20;
+    font-weight:bold;
+}
+
+.features{
+    background:#2b1b14;
+    color:white;
+    text-align:center;
+}
+
+.features h2{
+    color:var(--yellow);
+    font-size:36px;
+    margin-bottom:40px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:25px;
+}
+
+.feature{
+    padding:28px 15px;
+    background:#ffffff12;
+    border:1px solid #ffffff22;
+    border-radius:18px;
+}
+
+.feature .icon{
+    font-size:43px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    color:var(--yellow);
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:#eee0d4;
+    line-height:1.6;
+}
+
+.gallery{
+    background:white;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.035);
+}
+
+.contact{
+    background:#fff0d9;
+}
+
+.contact-container{
+    max-width:650px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 10px 35px #522b1215;
+}
+
+.contact-container input,
+.contact-container textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:16px;
+    border:1px solid #e3d4c4;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus{
+    border-color:var(--orange);
+}
+
+.contact-container textarea{
+    height:120px;
+    resize:vertical;
+}
+
+.contact-container button{
+    width:100%;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+
+footer{
+    background:#21140f;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+    line-height:2;
+}
+
+footer h2{
+    color:var(--yellow);
+    font-size:27px;
+}
+
+footer p{
+    color:#d6c7bd;
+}
+
+.social{
+    margin:15px;
+}
+
+.social a{
+    color:var(--yellow);
+    text-decoration:none;
+    margin:10px;
+}
+
+@media(max-width:768px){
+    header{
+        flex-wrap:wrap;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    nav{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        padding-top:20px;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .hero{
+        min-height:520px;
+        padding:55px 7%;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+    section{
+        padding:60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GUGGILAPU <span>AKHIL FOODS 🍴</span></div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">🍽️ GOOD FOOD, GREAT MOOD</div>
+
+        <h1>Welcome to<br>
+        <span>Guggilapu Akhil Foods</span></h1>
+
+        <p>
+        Discover delicious flavours, unforgettable tastes
+        and a wonderful food experience.
+        Every meal brings happiness to your table!
+        </p>
+
+        <a href="#menu" class="btn">Explore Our Menu →</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Delicious food">
+
+    <div class="about-text">
+        <h2>Our Food, Our Passion ❤️</h2>
+
+        <p>
+        Welcome to Guggilapu Akhil Foods!
+        We believe that great food brings people together.
+        Our goal is to celebrate delicious flavours,
+        quality ingredients and memorable food experiences.
+        </p>
+
+        <p>
+        From tasty meals to delightful snacks,
+        we aim to make every food moment special.
+        </p>
+
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+
+    <div class="section-title">
+        <h2>🍕 Explore Our Food</h2>
+        <p>Delicious choices for every food lover</p>
+    </div>
+
+    <div class="food-grid">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85" alt="Pizza">
+            <div class="food-info">
+                <h3>Pizza</h3>
+                <p>A delicious favourite with wonderful flavours.</p>
+                <span class="food-label">Taste the goodness!</span>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Burger">
+            <div class="food-info">
+                <h3>Burgers</h3>
+                <p>A satisfying bite for your hunger cravings.</p>
+                <span class="food-label">Fresh & Tasty!</span>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Special food">
+            <div class="food-info">
+                <h3>Special Dishes</h3>
+                <p>Enjoy a variety of exciting food flavours.</p>
+                <span class="food-label">Made with Love!</span>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="Grilled food">
+            <div class="food-info">
+                <h3>Grilled Food</h3>
+                <p>Wonderful grilled dishes for food lovers.</p>
+                <span class="food-label">Delicious Moments!</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="icon">🥗</div>
+            <h3>Quality Food</h3>
+            <p>A focus on quality and great taste.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">❤️</div>
+            <h3>Made with Love</h3>
+            <p>Food experiences created with passion.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">😋</div>
+            <h3>Great Taste</h3>
+            <p>Flavours to make every moment special.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">✨</div>
+            <h3>Happy Moments</h3>
+            <p>Bringing happiness through food.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+        <h2>Our Food Gallery 📸</h2>
+        <p>A feast for your eyes!</p>
+    </div>
+
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=85" alt="Food salad">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="Grilled food">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85" alt="Pizza">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="Healthy food">
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Get In Touch 📞</h2>
+        <p>We would love to hear from you!</p>
+    </div>
+
+    <div class="contact-container">
+
+        <form id="contactForm">
+
+            <input type="text" id="name"
+            placeholder="Your Name" required>
+
+            <input type="email" id="email"
+            placeholder="Your Email" required>
+
+            <input type="tel" id="phone"
+            placeholder="Your Phone Number" required>
+
+            <textarea id="userMessage"
+            placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message →
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Guggilapu Akhil Foods 🍴</h2>
+
+    <p>Good Food. Great Taste. Happy Moments.</p>
+
+    <div class="social">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p>© 2026 Guggilapu Akhil Foods. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("#nav a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("nav").classList.remove("active");
+    });
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const name=document.getElementById("name").value;
+
+    document.getElementById("message").textContent=
+    "Thank you "+name+"! Your message has been received.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
